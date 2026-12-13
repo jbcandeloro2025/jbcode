@@ -4,7 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZjdhNGQiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxsaW5lIHgxPSIzMiIgeTE9IjEyIiB4Mj0iMzIiIHkyPSI0OCIvPgogICAgPGxpbmUgeDE9IjE1IiB5MT0iMTkiIHgyPSI0OSIgeTI9IjE5Ii8+CiAgICA8cGF0aCBkPSJNMTUgMTkgTDkgMzMgYTcuNSA3LjUgMCAwIDAgMTIgMCBaIi8+CiAgICA8cGF0aCBkPSJNNDkgMTkgTDQzIDMzIGE3LjUgNy41IDAgMCAwIDEyIDAgWiIvPgogICAgPGxpbmUgeDE9IjIyIiB5MT0iNTEiIHgyPSI0MiIgeTI9IjUxIi8+CiAgPC9nPgo8L3N2Zz4=">
-<title>jbCode</title>
+<title>jbCode — Desenvolvimento web e automação sob medida</title>
+<meta name="description" content="Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18181a">
+<link rel="canonical" href="https://jbcode.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="jbCode">
+<meta property="og:title" content="jbCode — Transformamos ideias em código">
+<meta property="og:description" content="Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio.">
+<meta property="og:url" content="https://jbcode.com.br/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="jbCode — Transformamos ideias em código">
+<meta name="twitter:description" content="Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"jbCode","url":"https://jbcode.com.br/","description":"Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio.","areaServed":"BR","serviceType":["Desenvolvimento front-end","Desenvolvimento back-end","Automação","Criação de sites"]}</script>
 <style>
   * { box-sizing: border-box; }
   html, body {
@@ -28,7 +42,6 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.5;
   }
   .wrap {
     position: relative;
@@ -122,6 +135,20 @@
     animation: blink 0.9s steps(1) infinite;
   }
   @keyframes blink { 50% { opacity: 0; } }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+  .copy { position: relative; z-index: 0; }
+  .copy::before {
+    content: ""; position: absolute; inset: -28px -36px; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(24,24,26,.82) 0%, rgba(24,24,26,.55) 55%, rgba(24,24,26,0) 78%);
+  }
+  .cta:focus-visible { outline: 3px solid #fdba74; outline-offset: 3px; }
+  @media (max-width: 520px) {
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #typedCode { min-height: 26em; }
+  }
   @media (max-width: 860px) {
     .wrap {
       grid-template-columns: 1fr;
@@ -133,21 +160,35 @@
 </style>
 </head>
 <body>
-  <canvas id="matrix"></canvas>
+  <canvas id="matrix" aria-hidden="true"></canvas>
 
   <div class="wrap">
-    <div>
+    <div class="copy">
       <div class="badge"><span class="bracket">&lt;</span><span class="name">jbCode</span><span class="bracket">/&gt;</span></div>
       <h1>Transformamos<br><span class="accent">ideias em código</span></h1>
-      <p class="lead">Desenvolvimento web completo, automação inteligente com n8n e soluções digitais sob medida para o seu negócio.</p>
-      <a class="cta" href="https://wa.me/5545999810421" target="_blank" rel="noopener">Fale conosco no WhatsApp &rarr;</a>
+      <p class="lead">Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio.</p>
+      <a class="cta" href="https://wa.me/5545999810421?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20jbCode%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Fale conosco no WhatsApp &rarr;</a>
     </div>
 
     <div class="code-card">
       <div class="dots">
         <span class="red"></span><span class="yellow"></span><span class="green"></span>
       </div>
-      <pre id="typedCode"></pre>
+      <pre id="typedCode" aria-hidden="true"></pre>
+      <p class="sr-only">jbCode, de JB Candeloro: serviços de front-end, back-end, automação e criação de sites. Missão: transformar ideias em realidade digital.</p>
+      <noscript><pre>const jbCode = {
+  nome: "jbCode",
+  responsavel: "JB Candeloro",
+  servicos: [
+    "Front-end Development",
+    "Back-end Development",
+    "Automação",
+    "Criação de Sites",
+  ],
+  missao: "Transformar ideias em realidade digital",
+};
+
+export default jbCode;</pre></noscript>
     </div>
   </div>
 
@@ -155,50 +196,108 @@
   (function () {
     var canvas = document.getElementById('matrix');
     var ctx = canvas.getContext('2d');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var chars = '01{}[]()<>/\\;:=+-_$#@01'.split('');
-    var word = 'jbCode';
-    var fontSize = 16;
-    var columns, drops, wordProgress;
+    // Tecnologias e linguagens do dia a dia, cada uma na sua cor. Elas caem misturadas à chuva, ao acaso,
+    // e apagam junto com o resto (sem caixa nem brilho): só dão mais cor, sem chamar atenção para o lugar.
+    var brand = { w: 'jbCode', c: '#ffe8d1' };
+    var stack = [
+      { w: 'Python',     c: '#ffd43b' },
+      { w: 'Django',     c: '#2ee59d' },
+      { w: 'JavaScript', c: '#f7e018' },
+      { w: 'TypeScript', c: '#4da3ff' },
+      { w: 'React',      c: '#61dafb' },
+      { w: 'Next.js',    c: '#ffffff' },
+      { w: 'Node.js',    c: '#7ddc4f' },
+      { w: 'Fastify',    c: '#e6f0ff' },
+      { w: 'Prisma',     c: '#9aa7ff' },
+      { w: 'PostgreSQL', c: '#5db0ff' },
+      { w: 'Redis',      c: '#ff4d4d' },
+      { w: 'Celery',     c: '#b6e04a' },
+      { w: 'Docker',     c: '#2fb6ff' },
+      { w: 'Tailwind',   c: '#2dd4ff' },
+      { w: 'HTML',       c: '#ff5c8a' },
+      { w: 'CSS',        c: '#6c8cff' },
+      { w: 'Kotlin',     c: '#c77dff' },
+      { w: 'Vite',       c: '#d16bff' },
+      { w: 'Cloudflare', c: '#ffc857' }
+    ];
+    var FONT = '"Cascadia Code", Consolas, monospace';
+    var WORD_CHANCE = 0.0005;   // chance por coluna e quadro de começar uma palavra
+    var SPARK_CHANCE = 0.025;   // parte dos símbolos soltos que ganha uma cor viva ao acaso
+    var fontSize, columns, drops, wordProgress, wordOf, w, h;
+    var running = false, last = 0, resizeTimer;
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      columns = Math.floor(canvas.width / fontSize);
+    function setup() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#18181a';
+      ctx.fillRect(0, 0, w, h);
+      fontSize = w < 600 ? 18 : 16;
+      columns = Math.floor(w / fontSize);
       drops = new Array(columns).fill(1);
       wordProgress = new Array(columns).fill(-1);
+      wordOf = new Array(columns).fill(brand);
     }
-    resize();
-    window.addEventListener('resize', resize);
 
     function draw() {
+      ctx.globalAlpha = 1;
       ctx.fillStyle = 'rgba(24, 24, 26, 0.08)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = fontSize + 'px "Cascadia Code", Consolas, monospace';
+      ctx.fillRect(0, 0, w, h);
+      ctx.font = fontSize + 'px ' + FONT;
 
       for (var i = 0; i < drops.length; i++) {
-        var text;
+        var text, color, alpha;
         if (wordProgress[i] >= 0) {
-          text = word[wordProgress[i]];
-          ctx.fillStyle = '#ffe8d1';
+          var cur = wordOf[i];
+          text = cur.w[wordProgress[i]];
+          color = cur.c;
+          alpha = 0.95;
           wordProgress[i]++;
-          if (wordProgress[i] >= word.length) wordProgress[i] = -1;
+          if (wordProgress[i] >= cur.w.length) wordProgress[i] = -1;
         } else {
           text = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillStyle = '#f97316';
-          if (Math.random() < 0.00015) wordProgress[i] = 0;
+          if (Math.random() < SPARK_CHANCE) {
+            color = stack[Math.floor(Math.random() * stack.length)].c;
+            alpha = 0.9;
+          } else {
+            color = '#f97316';
+            alpha = 0.5;           // o laranja da chuva continua discreto, como antes
+          }
+          if (Math.random() < WORD_CHANCE) {
+            wordOf[i] = Math.random() < 0.1 ? brand : stack[Math.floor(Math.random() * stack.length)];
+            wordProgress[i] = 0;
+          }
         }
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        if (drops[i] * fontSize > h && Math.random() > 0.975) {
           drops[i] = 0;
         }
         drops[i]++;
       }
+      ctx.globalAlpha = 1;
     }
-    setInterval(draw, 50);
+
+    function loop(t) {
+      if (!running) return;
+      if (t - last >= 50) { last = t; draw(); }
+      requestAnimationFrame(loop);
+    }
+    function start() { if (running) return; running = true; requestAnimationFrame(loop); }
+    function stop() { running = false; }
+
+    setup();
+    start();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(setup, 150); });
   })();
   </script>
 
@@ -224,7 +323,7 @@
       { cls: null, text: ',\n    ' },
       { cls: 'str', text: '"Back-end Development"' },
       { cls: null, text: ',\n    ' },
-      { cls: 'str', text: '"Automação com n8n"' },
+      { cls: 'str', text: '"Automação"' },
       { cls: null, text: ',\n    ' },
       { cls: 'str', text: '"Criação de Sites"' },
       { cls: null, text: ',\n  ],\n  ' },
