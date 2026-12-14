@@ -22,7 +22,6 @@
 <style>
   * { box-sizing: border-box; }
   html, body {
-    height: 100%;
     margin: 0;
   }
   body {
@@ -32,8 +31,6 @@
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
-    align-items: center;
-    justify-content: center;
     overflow-x: hidden;
     position: relative;
   }
@@ -48,7 +45,7 @@
     z-index: 1;
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: auto;
     padding: 32px 24px;
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -124,12 +121,16 @@
     white-space: pre;
     color: #d4d4d4;
   }
-  #typedCode {
-    min-height: 20.8em;
-  }
+  /* O texto completo fica invisível por baixo e reserva a altura exata do cartão em qualquer largura;
+     o texto digitado aparece por cima, sem o cartão crescer nem sobrar espaço vazio. */
+  .code-stack { display: grid; }
+  .code-stack > pre { grid-area: 1 / 1; }
+  .code-ghost { visibility: hidden; }
   .kw { color: #569cd6; }
   .key { color: #9cdcfe; }
   .str { color: #ce9178; }
+  .cm { color: #6a9955; }
+  .fn { color: #dcdcaa; }
   .cursor {
     color: #f97316;
     animation: blink 0.9s steps(1) infinite;
@@ -145,17 +146,47 @@
     background: radial-gradient(ellipse at center, rgba(24,24,26,.82) 0%, rgba(24,24,26,.55) 55%, rgba(24,24,26,0) 78%);
   }
   .cta:focus-visible { outline: 3px solid #fdba74; outline-offset: 3px; }
-  @media (max-width: 520px) {
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-    #typedCode { min-height: 26em; }
-  }
   @media (max-width: 860px) {
     .wrap {
       grid-template-columns: 1fr;
       gap: 32px;
-      padding: 64px 20px;
+      padding: 40px 20px 48px;
     }
     .lead { max-width: 100%; }
+  }
+  @media (max-width: 520px) {
+    .wrap { gap: 28px; padding: 28px 18px 36px; }
+    .badge { font-size: 1.4rem; margin-bottom: 14px; }
+    h1 { font-size: clamp(2rem, 9.5vw, 2.4rem); margin-bottom: 16px; }
+    .lead { font-size: 1rem; margin-bottom: 24px; }
+    .cta { display: flex; justify-content: center; text-align: center; padding: 15px 20px; }
+    .copy::before { inset: -20px -18px; }
+    .code-card { padding: 16px 16px 20px; }
+    .dots { margin-bottom: 12px; }
+    pre { font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+  /* Botão do WhatsApp que surge dentro do cartão quando o código termina de ser digitado (só no celular). */
+  .code-cta-wrap { display: none; }
+  @media (max-width: 600px) {
+    /* No celular fica só o cartão de código: título, texto e WhatsApp são digitados dentro dele.
+       O título e o texto continuam na página para leitores de tela e buscadores, só não aparecem. */
+    .wrap { min-height: 100vh; min-height: 100dvh; padding: 24px 16px; gap: 0; align-content: center; }
+    .copy::before { display: none; }
+    .copy .badge, .copy h1, .copy .lead {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .copy .cta { display: none; }
+    .code-card { padding: 16px 16px 20px; }
+    pre { font-size: 0.82rem; line-height: 1.65; }
+    .accent-str { color: #f97316; font-weight: 700; }
+    .code-cta-wrap { display: block; margin-top: 20px; }
+    .code-cta-wrap .cta {
+      display: flex; justify-content: center; text-align: center; padding: 15px 20px;
+      opacity: 0; transform: translateY(6px); visibility: hidden;
+      transition: opacity .4s ease, transform .4s ease, background .15s ease;
+    }
+    .code-cta-wrap.show .cta { opacity: 1; transform: none; visibility: visible; }
   }
 </style>
 </head>
@@ -174,7 +205,13 @@
       <div class="dots">
         <span class="red"></span><span class="yellow"></span><span class="green"></span>
       </div>
-      <pre id="typedCode" aria-hidden="true"></pre>
+      <div class="code-stack">
+        <pre class="code-ghost" id="codeGhost" aria-hidden="true"></pre>
+        <pre id="typedCode" aria-hidden="true"></pre>
+      </div>
+      <div class="code-cta-wrap" id="codeCta">
+        <a class="cta" href="https://wa.me/5545999810421?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20jbCode%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Fale conosco no WhatsApp &rarr;</a>
+      </div>
       <p class="sr-only">jbCode, de JB Candeloro: serviços de front-end, back-end, automação e criação de sites. Missão: transformar ideias em realidade digital.</p>
       <noscript><pre>const jbCode = {
   nome: "jbCode",
@@ -335,6 +372,42 @@ export default jbCode;</pre></noscript>
       { cls: null, text: ' jbCode;' }
     ];
 
+    // No celular o cartão é a página inteira: o código traz o título, o texto e termina chamando o WhatsApp.
+    var isMobile = window.matchMedia('(max-width: 600px)').matches;
+    var cta = document.getElementById('codeCta');
+    if (isMobile) {
+      runs = [
+        { cls: 'kw', text: 'const ' },
+        { cls: null, text: 'jbCode = {\n  ' },
+        { cls: 'key', text: 'titulo' },
+        { cls: null, text: ': ' },
+        { cls: 'str accent-str', text: '"Transformamos ideias em código"' },
+        { cls: null, text: ',\n  ' },
+        { cls: 'key', text: 'sobre' },
+        { cls: null, text: ': ' },
+        { cls: 'str', text: '"Desenvolvimento web completo, automação inteligente e soluções digitais sob medida para o seu negócio."' },
+        { cls: null, text: ',\n  ' },
+        { cls: 'key', text: 'servicos' },
+        { cls: null, text: ': [\n    ' },
+        { cls: 'str', text: '"Front-end"' },
+        { cls: null, text: ', ' },
+        { cls: 'str', text: '"Back-end"' },
+        { cls: null, text: ',\n    ' },
+        { cls: 'str', text: '"Automação"' },
+        { cls: null, text: ', ' },
+        { cls: 'str', text: '"Sites"' },
+        { cls: null, text: ',\n  ],\n};\n\n' },
+        { cls: 'cm', text: '// Fale conosco no WhatsApp →\n' },
+        { cls: null, text: 'jbCode.' },
+        { cls: 'fn', text: 'falarNoWhatsApp' },
+        { cls: null, text: '();' }
+      ];
+    }
+    function showCta() { if (isMobile) cta.classList.add('show'); }
+
+    var ghost = document.getElementById('codeGhost');
+    ghost.textContent = runs.map(function (r) { return r.text; }).join('') + '▌';
+
     if (reduceMotion) {
       runs.forEach(function (run) {
         var span = document.createElement('span');
@@ -342,6 +415,7 @@ export default jbCode;</pre></noscript>
         span.textContent = run.text;
         el.appendChild(span);
       });
+      showCta();
       return;
     }
 
@@ -363,7 +437,7 @@ export default jbCode;</pre></noscript>
     var started = false;
 
     function step() {
-      if (idx >= flat.length) return;
+      if (idx >= flat.length) { setTimeout(showCta, 250); return; }
       var item = flat[idx];
       if (item.cls !== currentCls || !currentSpan) {
         currentCls = item.cls;
@@ -373,7 +447,7 @@ export default jbCode;</pre></noscript>
       }
       currentSpan.appendChild(document.createTextNode(item.ch));
       idx++;
-      setTimeout(step, 24 + Math.random() * 32);
+      setTimeout(step, isMobile ? 14 + Math.random() * 20 : 24 + Math.random() * 32);
     }
 
     function start() {
